@@ -28,3 +28,16 @@ gsap.from("#mission .origin-card", {
     start: "top 60%",
   },
 });
+
+/* Info rows */
+gsap.from("#info .info-row", {
+  y: 24,
+  opacity: 0,
+  stagger: 0.05,
+  duration: 0.6,
+  ease: "expo.out",
+  scrollTrigger: {
+    trigger: "#info .info-table",
+    start: "top 80%",
+  },
+});

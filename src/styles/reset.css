@@ -1,0 +1,71 @@
+/* ========================================
+   RESET
+======================================== */
+
+/* ボックスサイズを統一 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 基本設定 */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* 見出し・段落 */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+
+/* リスト */
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* リンク */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 画像・メディア */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* フォーム */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* ボタン */
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+}

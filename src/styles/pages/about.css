@@ -322,3 +322,174 @@
   flex: 0 0 28px;
   background: var(--lime);
 }
+
+/* ============ COMPANY INFO ============ */
+#info {
+  background: var(--bg);
+  padding: 160px 0;
+  border-top: 1px solid var(--line);
+}
+
+.info-head {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 56px;
+  padding: 0 6vw 64px;
+  align-items: end;
+}
+
+@media (max-width: 900px) {
+  .info-head {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.info-head .tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 18px;
+}
+
+.info-head h2 {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  font-size: clamp(56px, 7vw, 120px);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+.info-head h2 em {
+  font-style: italic;
+  color: var(--blue);
+}
+
+.info-head p {
+  font-family: "Shippori Mincho B1", serif;
+  font-size: clamp(15px, 1.3vw, 17px);
+  line-height: 1.95;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  max-width: 480px;
+}
+
+.info-table {
+  padding: 0 6vw;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.info-row {
+  display: grid;
+  grid-template-columns: 80px 220px 1fr;
+  gap: 32px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  align-items: start;
+}
+
+.info-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.info-row .num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--ink-soft);
+  padding-top: 4px;
+}
+
+.info-row .k {
+  font-family: "Shippori Mincho B1", serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  padding-top: 4px;
+}
+
+.info-row .k small {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+.info-row .v {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--ink);
+}
+
+.info-row .v b {
+  font-family: "Manrope";
+  font-weight: 600;
+}
+
+.info-row .v ul {
+  display: grid;
+  gap: 6px;
+}
+
+.info-row .v li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.info-row .v li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 8px;
+  height: 1px;
+  background: var(--lime);
+}
+
+@media (max-width: 700px) {
+  .info-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .info-row .num {
+    display: none;
+  }
+}
+
+/* INFO 見出しの日本語 */
+.info-ja-title {
+  display: block;
+  font: 600 16px/1.6 sans-serif;
+  letter-spacing: 0;
+  margin-top: 12px;
+}
+
+/* 所在地の座標 */
+.coordinates {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--gray);
+}
+
+/* 電話番号の受付時間 */
+.phone-hours {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* 関連サイトのリンク */
+.related-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

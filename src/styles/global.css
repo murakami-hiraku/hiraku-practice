@@ -1,0 +1,28 @@
+/* ========================================
+   GLOBAL VARIABLES
+======================================== */
+
+:root {
+  --bg: #ffffff;
+  --bg-2: #f2f2f2;
+  --ink: #0d1117;
+  --ink-soft: #2b2f38;
+  --blue: #d4ff3d;
+  --blue-soft: #f2efe8;
+  --lime: #d4ff3d;
+  --gray: #a8a29e;
+  --line: rgba(13, 17, 23, 0.12);
+}
+
+/* ========================================
+   BASE
+======================================== */
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans JP", "Manrope", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
