@@ -395,3 +395,1119 @@
     display: none;
   }
 }
+
+/* ============================================================
+  IKOMA ACCESS — SECTION HEAD
+============================================================ */
+
+#ikoma-access {
+  padding: 140px 0;
+}
+
+#ikoma-access .sec-head {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 56px;
+  padding: 0 6vw 56px;
+  align-items: end;
+}
+
+#ikoma-access .sec-head .tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+#ikoma-access .sec-head h2 {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  font-size: clamp(48px, 6vw, 96px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+#ikoma-access .sec-head h2 em {
+  font-style: italic;
+  color: var(--blue);
+}
+
+#ikoma-access .sec-head p {
+  font-family: "Shippori Mincho B1", serif;
+  font-size: clamp(15px, 1.3vw, 17px);
+  line-height: 1.95;
+  letter-spacing: 0.04em;
+  max-width: 480px;
+}
+
+@media (max-width: 900px) {
+  #ikoma-access .sec-head {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* ==================================================
+   IKOMA ACCESS
+================================================== */
+
+#ikoma-access .acc-grid {
+  padding: 0 6vw;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (max-width: 1000px) {
+  #ikoma-access .acc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+#ikoma-access .acc-table {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 8px 32px;
+}
+
+#ikoma-access .acc-row {
+  display: grid;
+  grid-template-columns: 60px 160px 1fr;
+  gap: 24px;
+  align-items: start;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+
+#ikoma-access .acc-row:first-child {
+  border-top: 0;
+}
+
+#ikoma-access .acc-row .n {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--ink-soft);
+  padding-top: 2px;
+}
+
+#ikoma-access .acc-row .k {
+  font-family: "Shippori Mincho B1", serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+}
+
+#ikoma-access .acc-row .k small {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+#ikoma-access .acc-row .v {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+#ikoma-access .acc-row .v b {
+  font-family: "Manrope", sans-serif;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  #ikoma-access .acc-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  #ikoma-access .acc-row .n {
+    display: none;
+  }
+}
+
+/* Mini Map */
+#ikoma-access .mini-map {
+  aspect-ratio: 4 / 5;
+  position: relative;
+  background: var(--ink);
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+#ikoma-access .mini-map iframe {
+  width: 100%;
+  height: 100%;
+  filter: grayscale(0.15) contrast(1.02);
+}
+
+#ikoma-access .mini-map .map-open {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 4;
+  background: var(--lime);
+  color: var(--ink);
+  padding: 9px 14px;
+  border-radius: 100px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.4);
+  transition:
+    background 0.25s,
+    transform 0.25s;
+}
+
+#ikoma-access .mini-map .map-open:hover {
+  background: var(--bg);
+  transform: translateY(-2px);
+}
+
+#ikoma-access .mini-map::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(212, 255, 61, 0.08), rgba(212, 255, 61, 0)),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.04) 0 1px,
+      transparent 1px 24px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.04) 0 1px,
+      transparent 1px 24px
+    );
+}
+
+#ikoma-access .mini-map .roads {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 12%,
+      rgba(255, 255, 255, 0.22) 12% 12.4%,
+      transparent 12.4% 38%,
+      rgba(255, 255, 255, 0.18) 38% 38.3%,
+      transparent 38.3% 71%,
+      rgba(255, 255, 255, 0.22) 71% 71.4%,
+      transparent 71.4%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 22%,
+      rgba(255, 255, 255, 0.18) 22% 22.3%,
+      transparent 22.3% 58%,
+      rgba(255, 255, 255, 0.22) 58% 58.4%,
+      transparent 58.4% 84%,
+      rgba(255, 255, 255, 0.16) 84% 84.3%,
+      transparent 84.3%
+    );
+  opacity: 0.7;
+}
+
+#ikoma-access .mini-map .pin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#ikoma-access .mini-map .pin .d {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow:
+    0 0 0 6px rgba(212, 255, 61, 0.18),
+    0 0 0 14px rgba(212, 255, 61, 0.08);
+  animation: pinPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pinPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 6px rgba(212, 255, 61, 0.18),
+      0 0 0 14px rgba(212, 255, 61, 0.08);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 10px rgba(212, 255, 61, 0.32),
+      0 0 0 22px rgba(212, 255, 61, 0.12);
+  }
+}
+
+#ikoma-access .mini-map .pin .lbl {
+  background: #fff;
+  color: var(--ink);
+  padding: 6px 12px;
+  border-radius: 100px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+#ikoma-access .mini-map .stations {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+#ikoma-access .station {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+#ikoma-access .station .ring {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+#ikoma-access .station .lbl {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+}
+
+#ikoma-access .station .dist {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--lime);
+}
+
+#ikoma-access .mini-map .compass {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--lime);
+}
+
+/* ============================================================
+  IKOMA JOBS — SECTION HEAD
+============================================================ */
+
+#ikoma-jobs {
+  padding: 140px 0;
+  background: var(--ink);
+  color: var(--bg);
+}
+
+#ikoma-jobs .sec-head {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 56px;
+  padding: 0 6vw 56px;
+  align-items: end;
+}
+
+#ikoma-jobs .sec-head .tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  color: var(--lime);
+}
+
+#ikoma-jobs .sec-head h2 {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  font-size: clamp(48px, 6vw, 96px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: var(--bg);
+}
+
+#ikoma-jobs .sec-head h2 em {
+  font-style: italic;
+  color: var(--blue);
+}
+
+#ikoma-jobs .sec-head p {
+  font-family: "Shippori Mincho B1", serif;
+  font-size: clamp(15px, 1.3vw, 17px);
+  line-height: 1.95;
+  letter-spacing: 0.04em;
+  max-width: 480px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+@media (max-width: 900px) {
+  #ikoma-jobs .sec-head {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+/* ============================================================
+  IKOMA JOBS
+============================================================ */
+
+#ikoma-jobs .jobs-grid {
+  padding: 0 6vw;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+@media (max-width: 1000px) {
+  #ikoma-jobs .jobs-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  #ikoma-jobs .jobs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+#ikoma-jobs .job {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 18px;
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    transform 0.35s;
+  position: relative;
+}
+
+#ikoma-jobs .job:hover {
+  background: rgba(212, 255, 61, 0.04);
+  border-color: var(--lime);
+  transform: translateY(-4px);
+}
+
+#ikoma-jobs .job .num {
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 56px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--lime);
+}
+
+#ikoma-jobs .job h3 {
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 32px;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--bg);
+  margin-bottom: 4px;
+}
+
+#ikoma-jobs .job .ja {
+  font-family: "Shippori Mincho B1", serif;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  color: var(--bg);
+  margin-top: 0;
+}
+
+#ikoma-jobs .job p {
+  font-family: "Noto Sans JP";
+  font-size: 13px;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+#ikoma-jobs .job .tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+#ikoma-jobs .job .tools span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ============================================================
+  IKOMA SUPPORT — SECTION HEAD
+============================================================ */
+
+#ikoma-support .sec-head {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 56px;
+  padding: 0 6vw 56px;
+  align-items: end;
+}
+
+#ikoma-support .sec-head .tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+#ikoma-support .sec-head h2 {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  font-size: clamp(48px, 6vw, 96px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+#ikoma-support .sec-head h2 em {
+  font-style: italic;
+  color: var(--blue);
+}
+
+#ikoma-support .sec-head p {
+  font-family: "Shippori Mincho B1", serif;
+  font-size: clamp(15px, 1.3vw, 17px);
+  line-height: 1.95;
+  letter-spacing: 0.04em;
+  max-width: 480px;
+}
+
+@media (max-width: 900px) {
+  #ikoma-support .sec-head {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* ============================================================
+  IKOMA SUPPORT
+============================================================ */
+
+#ikoma-support {
+  padding: 140px 0;
+}
+
+#ikoma-support .sup-wrap {
+  padding: 0 6vw;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+@media (max-width: 900px) {
+  #ikoma-support .sup-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+#ikoma-support .sup-card {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition:
+    background 0.3s,
+    transform 0.35s;
+}
+
+#ikoma-support .sup-card:hover {
+  background: var(--bg-2);
+  transform: translateY(-4px);
+}
+
+#ikoma-support .sup-card.dark {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+#ikoma-support .sup-card.dark:hover {
+  background: #1a1f29;
+}
+
+#ikoma-support .sup-card .ic {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--lime);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#ikoma-support .sup-card.dark .ic {
+  background: var(--lime);
+}
+
+#ikoma-support .sup-card .num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--ink-soft);
+}
+
+#ikoma-support .sup-card.dark .num {
+  color: var(--lime);
+}
+
+#ikoma-support .sup-card h3 {
+  font-family: "Shippori Mincho B1", serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+}
+
+#ikoma-support .sup-card p {
+  font-family: "Noto Sans JP";
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--ink-soft);
+}
+
+#ikoma-support .sup-card.dark p {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ============================================================
+  IKOMA FEATURES
+============================================================ */
+
+#ikoma-features {
+  padding: 140px 0;
+  background: var(--bg-2);
+}
+
+/* SECTION HEAD */
+#ikoma-features .sec-head {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 56px;
+  padding: 0 6vw 56px;
+  align-items: end;
+}
+
+#ikoma-features .sec-head .tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+#ikoma-features .sec-head h2 {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  font-size: clamp(48px, 6vw, 96px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+#ikoma-features .sec-head h2 em {
+  font-style: italic;
+  color: var(--blue);
+}
+
+#ikoma-features .sec-head p {
+  font-family: "Shippori Mincho B1", serif;
+  font-size: clamp(15px, 1.3vw, 17px);
+  line-height: 1.95;
+  letter-spacing: 0.04em;
+  max-width: 480px;
+}
+
+@media (max-width: 900px) {
+  #ikoma-features .sec-head {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* FEATURES GRID */
+#ikoma-features .feat-wrap {
+  padding: 0 6vw;
+}
+
+#ikoma-features .feat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+#ikoma-features .feat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--bg);
+  transition: background 0.25s;
+}
+
+#ikoma-features .feat:hover {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+#ikoma-features .feat .check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(13, 17, 23, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#ikoma-features .feat:hover .check {
+  background: var(--ink);
+  color: var(--lime);
+}
+
+#ikoma-features .feat .v {
+  font-family: "Shippori Mincho B1", serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+/* ============================================================
+  IKOMA HOURS
+============================================================ */
+
+#ikoma-hours {
+  padding: 140px 0;
+  background: var(--bg-2);
+}
+
+/* SECTION HEAD */
+#ikoma-hours .sec-head {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 56px;
+  padding: 0 6vw 56px;
+  align-items: end;
+}
+
+#ikoma-hours .sec-head .tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+#ikoma-hours .sec-head h2 {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  font-size: clamp(48px, 6vw, 96px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+#ikoma-hours .sec-head h2 em {
+  font-style: italic;
+  color: var(--blue);
+}
+
+#ikoma-hours .sec-head p {
+  font-family: "Shippori Mincho B1", serif;
+  font-size: clamp(15px, 1.3vw, 17px);
+  line-height: 1.95;
+  letter-spacing: 0.04em;
+  max-width: 480px;
+}
+
+@media (max-width: 900px) {
+  #ikoma-hours .sec-head {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* HOURS WRAP */
+#ikoma-hours .hours-wrap {
+  padding: 0 6vw;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 56px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  #ikoma-hours .hours-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* HOURS CARD */
+#ikoma-hours .hours-card {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 8px 32px;
+}
+
+#ikoma-hours .hour-row {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 24px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  align-items: center;
+}
+
+#ikoma-hours .hour-row:first-child {
+  border-top: 0;
+}
+
+#ikoma-hours .hour-row .d {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--ink-soft);
+}
+
+#ikoma-hours .hour-row .t {
+  font-family: "Manrope";
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+
+#ikoma-hours .hour-row .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+
+#ikoma-hours .hour-row.off .t {
+  color: var(--gray);
+}
+
+#ikoma-hours .hour-row.off .dot {
+  background: var(--gray);
+  opacity: 0.4;
+}
+
+/* HOURS NOTE */
+#ikoma-hours .hours-note {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 32px;
+  background: var(--bg);
+}
+
+#ikoma-hours .hours-note h4 {
+  font-family: "Shippori Mincho B1", serif;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  margin-bottom: 18px;
+}
+
+#ikoma-hours .hours-note p {
+  font-family: "Noto Sans JP";
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+
+#ikoma-hours .hours-note .seg-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+#ikoma-hours .hours-note .seg-list li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+#ikoma-hours .hours-note .seg-list li::before {
+  content: "→";
+  color: var(--lime);
+  font-family: "JetBrains Mono";
+  font-weight: 700;
+}
+
+/* ============================================================
+   IKOMA STAFF
+============================================================ */
+
+#ikoma-staff {
+  padding: 140px 0;
+  background: var(--bg-2);
+}
+
+/* Section Head */
+#ikoma-staff .sec-head {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 56px;
+  padding: 0 6vw 56px;
+  align-items: end;
+}
+
+#ikoma-staff .sec-head .tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+#ikoma-staff .sec-head h2 {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  font-size: clamp(48px, 6vw, 96px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+#ikoma-staff .sec-head h2 em {
+  font-style: italic;
+  color: var(--blue);
+}
+
+#ikoma-staff .sec-head p {
+  font-family: "Shippori Mincho B1", serif;
+  font-size: clamp(15px, 1.3vw, 17px);
+  line-height: 1.95;
+  letter-spacing: 0.04em;
+  max-width: 480px;
+}
+
+/* Staff Grid */
+#ikoma-staff .staff-grid {
+  padding: 0 6vw;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+@media (max-width: 1100px) {
+  #ikoma-staff .staff-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  #ikoma-staff .staff-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Staff Card */
+#ikoma-staff .staff-card {
+  background: var(--bg);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s;
+  position: relative;
+}
+
+#ikoma-staff .staff-card:hover {
+  transform: translateY(-6px);
+}
+
+/* Photo */
+#ikoma-staff .staff-card .photo {
+  aspect-ratio: 4 / 5;
+  background: var(--bg-2);
+  position: relative;
+  overflow: hidden;
+}
+
+#ikoma-staff .staff-card .photo .placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(
+      120% 80% at 30% 30%,
+      rgba(212, 255, 61, 0.18),
+      transparent 60%
+    ),
+    linear-gradient(160deg, var(--bg-2), #e8e6e0);
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 96px;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--ink);
+  opacity: 0.85;
+}
+
+#ikoma-staff .staff-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.05);
+  transition:
+    filter 0.5s,
+    transform 0.8s;
+}
+
+#ikoma-staff .staff-card:hover img {
+  filter: grayscale(0) saturate(1.1);
+  transform: scale(1.05);
+}
+
+/* Photo Badge */
+#ikoma-staff .staff-card .photo .badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: var(--lime);
+  color: var(--ink);
+  padding: 5px 10px;
+  border-radius: 100px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+#ikoma-staff .staff-card .photo .num {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 36px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ink);
+  opacity: 0.55;
+}
+
+/* Body */
+#ikoma-staff .staff-card .body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#ikoma-staff .staff-card .role {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+#ikoma-staff .staff-card .name {
+  font-family: "Shippori Mincho B1", serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+#ikoma-staff .staff-card .name small {
+  display: block;
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  color: var(--ink-soft);
+  margin-top: 6px;
+}
+
+#ikoma-staff .staff-card .bio {
+  font-family: "Noto Sans JP";
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--ink-soft);
+}
+
+/* Skills */
+#ikoma-staff .staff-card .skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+#ikoma-staff .staff-card .skills span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 100px;
+  background: var(--bg-2);
+  color: var(--ink-soft);
+}
+
+/* Responsive Section Head */
+@media (max-width: 900px) {
+  #ikoma-staff .sec-head {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
