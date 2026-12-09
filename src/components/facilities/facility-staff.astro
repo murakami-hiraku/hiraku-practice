@@ -1,0 +1,78 @@
+---
+import { getEmDashCollection } from "emdash";
+
+const { facility, facilityName } = Astro.props;
+
+const { entries: staffMembers } = await getEmDashCollection("staffs");
+
+const facilityStaff = staffMembers
+  .filter((staff) => staff.data.facility === facility)
+  .sort(
+    (a, b) => (a.data.display_order ?? 999) - (b.data.display_order ?? 999),
+  );
+---
+
+<section
+  class="s facility-staff"
+  id={`${facility}-staff`}
+  data-screen-label="08 Staff"
+>
+  <div class="sec-head" style="color: var(--ink);">
+    <div>
+      <span class="tag" style="color: var(--ink-soft);">
+        08 / Staff · スタッフ紹介
+      </span>
+      <h2>
+        Meet the
+        <br />
+        <em>team.</em>
+        <span style="display:block; font:600 16px/1.6 sans-serif; letter-spacing:0; margin-top:12px;">
+          スタッフ紹介
+        </span>
+      </h2>
+    </div>
+    <p>
+      HIRAKU WORK {facilityName}のスタッフをご紹介します。
+      <br />
+      困ったとき、迷ったとき、いつでも声をかけてください。
+    </p>
+  </div>
+
+  <div class="staff-grid">
+    {facilityStaff.length > 0 ? (
+      facilityStaff.map((staff, index) => {
+        const data = staff.data;
+
+        const photoUrl = data.photo?.meta?.storageKey
+          ? `/_emdash/api/media/file/${data.photo.meta.storageKey}`
+          : "";
+
+        const staffNumber = String(index + 1).padStart(2, "0");
+
+        return (
+          <article class="staff-card">
+            <div class="photo">
+              <span class="badge">STAFF · {staffNumber}</span>
+              <span class="num">{staffNumber}</span>
+
+              {photoUrl && <img src={photoUrl} alt={data.name} />}
+            </div>
+
+            <div class="body">
+              <div class="role">Support · {data.role}</div>
+
+              <div class="name">
+                {data.name}
+                <small>{data.english_name}</small>
+              </div>
+
+              <p class="bio">{data.bio}</p>
+            </div>
+          </article>
+        );
+      })
+    ) : (
+      <p>現在、スタッフ情報はありません。</p>
+    )}
+  </div>
+</section>

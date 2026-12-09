@@ -1286,16 +1286,16 @@
 }
 
 /* ============================================================
-   IKOMA STAFF
+   STAFF
 ============================================================ */
 
-#ikoma-staff {
+.facility-staff {
   padding: 140px 0;
   background: var(--bg-2);
 }
 
 /* Section Head */
-#ikoma-staff .sec-head {
+.facility-staff .sec-head {
   display: grid;
   grid-template-columns: 1fr 1.4fr;
   gap: 56px;
@@ -1303,7 +1303,7 @@
   align-items: end;
 }
 
-#ikoma-staff .sec-head .tag {
+.facility-staff .sec-head .tag {
   font-family: "JetBrains Mono", monospace;
   font-size: 11px;
   letter-spacing: 0.22em;
@@ -1311,7 +1311,7 @@
   margin-bottom: 18px;
 }
 
-#ikoma-staff .sec-head h2 {
+.facility-staff .sec-head h2 {
   font-family: "Fraunces", serif;
   font-weight: 600;
   font-size: clamp(48px, 6vw, 96px);
@@ -1319,12 +1319,12 @@
   letter-spacing: -0.035em;
 }
 
-#ikoma-staff .sec-head h2 em {
+.facility-staff .sec-head h2 em {
   font-style: italic;
   color: var(--blue);
 }
 
-#ikoma-staff .sec-head p {
+.facility-staff .sec-head p {
   font-family: "Shippori Mincho B1", serif;
   font-size: clamp(15px, 1.3vw, 17px);
   line-height: 1.95;
@@ -1333,7 +1333,7 @@
 }
 
 /* Staff Grid */
-#ikoma-staff .staff-grid {
+.facility-staff .staff-grid {
   padding: 0 6vw;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1341,19 +1341,19 @@
 }
 
 @media (max-width: 1100px) {
-  #ikoma-staff .staff-grid {
+  .facility-staff .staff-grid {
     grid-template-columns: 1fr 1fr;
   }
 }
 
 @media (max-width: 600px) {
-  #ikoma-staff .staff-grid {
+  .facility-staff .staff-grid {
     grid-template-columns: 1fr;
   }
 }
 
 /* Staff Card */
-#ikoma-staff .staff-card {
+.facility-staff .staff-card {
   background: var(--bg);
   border-radius: 18px;
   overflow: hidden;
@@ -1363,19 +1363,19 @@
   position: relative;
 }
 
-#ikoma-staff .staff-card:hover {
+.facility-staff .staff-card:hover {
   transform: translateY(-6px);
 }
 
 /* Photo */
-#ikoma-staff .staff-card .photo {
+.facility-staff .staff-card .photo {
   aspect-ratio: 4 / 5;
   background: var(--bg-2);
   position: relative;
   overflow: hidden;
 }
 
-#ikoma-staff .staff-card .photo .placeholder {
+.facility-staff .staff-card .photo .placeholder {
   position: absolute;
   inset: 0;
   display: flex;
@@ -1398,7 +1398,7 @@
   opacity: 0.85;
 }
 
-#ikoma-staff .staff-card img {
+.facility-staff .staff-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1408,13 +1408,13 @@
     transform 0.8s;
 }
 
-#ikoma-staff .staff-card:hover img {
+.facility-staff .staff-card:hover img {
   filter: grayscale(0) saturate(1.1);
   transform: scale(1.05);
 }
 
 /* Photo Badge */
-#ikoma-staff .staff-card .photo .badge {
+.facility-staff .staff-card .photo .badge {
   position: absolute;
   top: 14px;
   left: 14px;
@@ -1428,7 +1428,7 @@
   text-transform: uppercase;
 }
 
-#ikoma-staff .staff-card .photo .num {
+.facility-staff .staff-card .photo .num {
   position: absolute;
   top: 12px;
   right: 16px;
@@ -1443,14 +1443,14 @@
 }
 
 /* Body */
-#ikoma-staff .staff-card .body {
+.facility-staff .staff-card .body {
   padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-#ikoma-staff .staff-card .role {
+.facility-staff .staff-card .role {
   font-family: "JetBrains Mono", monospace;
   font-size: 10px;
   letter-spacing: 0.22em;
@@ -1458,7 +1458,7 @@
   color: var(--ink-soft);
 }
 
-#ikoma-staff .staff-card .name {
+.facility-staff .staff-card .name {
   font-family: "Shippori Mincho B1", serif;
   font-weight: 700;
   font-size: 22px;
@@ -1467,7 +1467,7 @@
   color: var(--ink);
 }
 
-#ikoma-staff .staff-card .name small {
+.facility-staff .staff-card .name small {
   display: block;
   font-family: "Fraunces", serif;
   font-style: italic;
@@ -1478,7 +1478,7 @@
   margin-top: 6px;
 }
 
-#ikoma-staff .staff-card .bio {
+.facility-staff .staff-card .bio {
   font-family: "Noto Sans JP";
   font-size: 13px;
   line-height: 1.85;
@@ -1486,14 +1486,14 @@
 }
 
 /* Skills */
-#ikoma-staff .staff-card .skills {
+.facility-staff .staff-card .skills {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 6px;
 }
 
-#ikoma-staff .staff-card .skills span {
+.facility-staff .staff-card .skills span {
   font-family: "JetBrains Mono", monospace;
   font-size: 9px;
   letter-spacing: 0.18em;
@@ -1506,7 +1506,7 @@
 
 /* Responsive Section Head */
 @media (max-width: 900px) {
-  #ikoma-staff .sec-head {
+  .facility-staff .sec-head {
     grid-template-columns: 1fr;
     gap: 24px;
   }
