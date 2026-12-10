@@ -6,7 +6,10 @@ const { facility, facilityName } = Astro.props;
 const { entries: staffMembers } = await getEmDashCollection("staffs");
 
 const facilityStaff = staffMembers
-  .filter((staff) => staff.data.facility === facility)
+  .filter(
+    (staff) =>
+      staff.data.facility_code === facility && staff.data.is_active === true,
+  )
   .sort(
     (a, b) => (a.data.display_order ?? 999) - (b.data.display_order ?? 999),
   );
@@ -55,7 +58,13 @@ const facilityStaff = staffMembers
               <span class="badge">STAFF · {staffNumber}</span>
               <span class="num">{staffNumber}</span>
 
-              {photoUrl && <img src={photoUrl} alt={data.name} />}
+              {photoUrl ? (
+                <img src={photoUrl} alt={data.name} />
+              ) : (
+                <div class="placeholder">
+                  <span>PHOTO</span>
+                </div>
+              )}
             </div>
 
             <div class="body">
@@ -72,7 +81,7 @@ const facilityStaff = staffMembers
         );
       })
     ) : (
-      <p>現在、スタッフ情報はありません。</p>
+      <p class="staff-empty">現在、スタッフ情報はありません。</p>
     )}
   </div>
 </section>
